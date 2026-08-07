@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Trip Planner — Wanderline{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}" style="color:#fff;">Home</a> / Trip Planner</div>
+    <h1>Build Your Perfect Itinerary</h1>
+    <p>Pick a destination, your dates, budget and travelers — we'll generate a sample day-by-day plan instantly.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="planner-layout">
+
+      <!-- ---------- Planner form ---------- -->
+      <form class="planner-form glass" id="plannerForm">
+        <h3>Trip Details</h3>
+        <p class="sub">Fill this out and let Wanderline do the planning.</p>
+
+        <div class="form-group">
+          <label for="destinationSelect">Destination</label>
+          <div class="input-wrap">
+            <span>📍</span>
+            <select id="destinationSelect" required>
+              <option value="">Select a destination</option>
+              {% for d in destinations %}
+              <option value="{{ d.name }}" {{ 'selected' if request.args.get('destination') == d.name }}>{{ d.name }}, {{ d.country }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="startDate">Departure Date</label>
+          <div class="input-wrap"><span>📅</span><input type="date" id="startDate" required></div>
+        </div>
+
+        <div class="form-group">
+          <label for="endDate">Return Date</label>
+          <div class="input-wrap"><span>📅</span><input type="date" id="endDate" required></div>
+        </div>
+
+        <div class="form-group">
+          <label for="budgetRange">Budget: <span class="range-value" id="budgetValue">$2,000</span></label>
+          <input type="range" id="budgetRange" min="300" max="10000" step="100" value="2000" style="width:100%; accent-color: var(--teal);">
+        </div>
+
+        <div class="form-group">
+          <label>Travelers</label>
+          <div class="stepper">
+            <button type="button" id="travelersDecrease" aria-label="Decrease travelers">−</button>
+            <span id="travelersCountDisplay"><input type="text" id="travelersCount" value="2" readonly style="width:26px; text-align:center; border:none; background:transparent; font-weight:700;"></span>
+            <button type="button" id="travelersIncrease" aria-label="Increase travelers">+</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="generateBtn" style="margin-top: 10px;">✨ Generate Itinerary</button>
+      </form>
+
+      <!-- ---------- Result panel ---------- -->
+      <div class="itinerary-result" id="itineraryResult">
+        <div class="itinerary-placeholder">
+          <div class="icon">🗺️</div>
+          <h3>Your itinerary will appear here</h3>
+          <p>Fill in the trip details and click "Generate Itinerary" to see a sample day-by-day plan.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/trip-planner.js') }}"></script>
+{% endblock %}

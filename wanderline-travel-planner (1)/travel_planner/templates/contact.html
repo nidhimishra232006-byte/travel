@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Contact Us — Wanderline{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}" style="color:#fff;">Home</a> / Contact</div>
+    <h1>We'd Love to Hear From You</h1>
+    <p>Questions about a booking, a destination, or just want to say hi? Reach out.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="contact-grid">
+
+      <div class="contact-info-card reveal">
+        <h3>Get in Touch</h3>
+        <p>Our support team typically replies within 24 hours.</p>
+
+        <div class="contact-item">
+          <div class="icon">📍</div>
+          <div><strong>Office</strong><span>221B Journey Lane, Lucknow, India</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">📧</div>
+          <div><strong>Email</strong><span>support@wanderline.com</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">📞</div>
+          <div><strong>Phone</strong><span>+91 98765 43210</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="icon">🕒</div>
+          <div><strong>Hours</strong><span>Mon – Sat, 9:00 AM – 7:00 PM IST</span></div>
+        </div>
+      </div>
+
+      <form class="form-card glass reveal" method="post" action="{{ url_for('contact') }}">
+        <h3 style="margin-bottom: 24px;">Send a Message</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <div class="input-wrap"><span>🧑</span><input type="text" id="name" name="name" placeholder="Your name" required></div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <div class="input-wrap"><span>📧</span><input type="email" id="email" name="email" placeholder="you@example.com" required></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <div class="input-wrap"><span>📝</span><input type="text" id="subject" name="subject" placeholder="How can we help?" required></div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <div class="input-wrap" style="align-items:flex-start;">
+            <span>💬</span>
+            <textarea id="message" name="message" rows="5" placeholder="Tell us more..." required></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+      </form>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

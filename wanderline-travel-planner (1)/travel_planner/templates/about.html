@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}About Us — Wanderline{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}" style="color:#fff;">Home</a> / About</div>
+    <h1>We Believe Travel Should Feel Effortless</h1>
+    <p>Wanderline started as a weekend project between three friends who were tired of 20-tab research just to plan a weekend trip.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="eyebrow">Our Story</span>
+        <h2 style="margin-bottom: 18px;">From a shared spreadsheet to a full travel platform</h2>
+        <p style="color: var(--ink-soft); margin-bottom: 16px;">In 2019, planning a group trip meant a chaotic spreadsheet, forty browser tabs and a group chat full of "wait, what were we deciding again?" We built Wanderline to fix that — combining real destination data, an itinerary engine, and honest pricing into one clean interface.</p>
+        <p style="color: var(--ink-soft);">Today, Wanderline helps travelers in over 40 countries plan smarter trips, faster — without losing the joy of discovery.</p>
+
+        <div class="stat-row">
+          <div><strong>2019</strong><span>Founded</span></div>
+          <div><strong>25K+</strong><span>Travelers Served</span></div>
+          <div><strong>180+</strong><span>Destinations</span></div>
+          <div><strong>4.9★</strong><span>Average Rating</span></div>
+        </div>
+      </div>
+
+      <div class="about-img-stack reveal">
+        <img class="img-main" src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=700&q=80" alt="Traveler looking at a map">
+        <img class="img-float" src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=500&q=80" alt="Mountain landscape">
+      </div>
+    </div>
+
+    <div class="section-head center reveal" style="margin-top: 90px;">
+      <span class="eyebrow">What we stand for</span>
+      <h2>Our Values</h2>
+    </div>
+    <div class="value-grid">
+      <div class="value-card reveal reveal-delay-1">
+        <div class="icon">🧭</div>
+        <h3 style="font-size:1.1rem; margin-bottom:8px;">Honest Guidance</h3>
+        <p style="color: var(--ink-soft); font-size: 0.9rem;">Transparent pricing and real reviews — no hidden fees, no fake urgency banners.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-2">
+        <div class="icon">🌱</div>
+        <h3 style="font-size:1.1rem; margin-bottom:8px;">Responsible Travel</h3>
+        <p style="color: var(--ink-soft); font-size: 0.9rem;">We partner with local operators and highlight sustainable stays wherever we can.</p>
+      </div>
+      <div class="value-card reveal reveal-delay-3">
+        <div class="icon">💬</div>
+        <h3 style="font-size:1.1rem; margin-bottom:8px;">Human Support</h3>
+        <p style="color: var(--ink-soft); font-size: 0.9rem;">Real people behind the product, ready to help when your plans change.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Booking — Wanderline{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}" style="color:#fff;">Home</a> / Booking</div>
+    <h1>Complete Your Booking</h1>
+    <p>You're one step away from your next adventure.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="planner-layout">
+
+      <form class="form-card glass" method="post" action="{{ url_for('booking') }}">
+        <h3 style="margin-bottom: 26px;">Traveler Details</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="full_name">Full Name</label>
+            <div class="input-wrap"><span>🧑</span><input type="text" id="full_name" name="full_name" placeholder="Jane Doe" required></div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <div class="input-wrap"><span>📧</span><input type="email" id="email" name="email" placeholder="jane@example.com" required></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="destination">Destination</label>
+          <div class="input-wrap">
+            <span>📍</span>
+            <select id="destination" name="destination" required>
+              <option value="">Select a destination</option>
+              {% for d in destinations %}
+              <option value="{{ d.name }}" {{ 'selected' if preselect == d.name }}>{{ d.name }}, {{ d.country }} — from ${{ d.price }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="checkin">Check-in</label>
+            <div class="input-wrap"><span>📅</span><input type="date" id="checkin" name="checkin" required></div>
+          </div>
+          <div class="form-group">
+            <label for="checkout">Check-out</label>
+            <div class="input-wrap"><span>📅</span><input type="date" id="checkout" name="checkout" required></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="guests">Guests</label>
+            <div class="input-wrap">
+              <span>🧑‍🤝‍🧑</span>
+              <select id="guests" name="guests">
+                <option>1 Guest</option>
+                <option selected>2 Guests</option>
+                <option>3 Guests</option>
+                <option>4+ Guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="package">Package Tier</label>
+            <div class="input-wrap">
+              <span>📦</span>
+              <select id="package" name="package">
+                <option>Standard</option>
+                <option>Comfort</option>
+                <option>Luxury</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="card">Card Number (demo only)</label>
+          <div class="input-wrap"><span>💳</span><input type="text" id="card" placeholder="4242 4242 4242 4242" maxlength="19"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Confirm Booking →</button>
+        <p style="text-align:center; font-size:0.78rem; color: var(--ink-soft); margin-top: 14px;">This is a demo checkout — no payment is actually processed.</p>
+      </form>
+
+      <aside class="booking-preview">
+        <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=700&q=80" alt="Trip preview">
+        <div class="booking-preview-body">
+          <h3>Trip Summary</h3>
+          <p style="color: var(--ink-soft); font-size: 0.88rem; margin-bottom: 16px;">Pricing shown is an estimate; final total is confirmed after selecting your destination and package.</p>
+          <div class="booking-line"><span>Base package</span><span>$899</span></div>
+          <div class="booking-line"><span>Taxes & fees</span><span>$74</span></div>
+          <div class="booking-line"><span>Service fee</span><span>$25</span></div>
+          <div class="booking-line total"><span>Estimated Total</span><span>$998</span></div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

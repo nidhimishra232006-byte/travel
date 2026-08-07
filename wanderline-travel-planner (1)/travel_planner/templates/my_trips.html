@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}My Trips — Wanderline{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}" style="color:#fff;">Home</a> / My Trips</div>
+    <h1>My Trips</h1>
+    <p>Trips you've saved from the Trip Planner, ready to review or book.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container" style="max-width: 820px;">
+    <div id="tripsList"></div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/my-trips.js') }}"></script>
+{% endblock %}

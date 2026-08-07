@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "title": "Greek Island Hopper",
+    "image": "https://images.unsplash.com/photo-1533105079780-92b9be482077?w=700&q=80",
+    "duration": "7 Days / 6 Nights",
+    "price": 1299,
+    "old_price": 1599,
+    "includes": ["Flights", "4-star hotels", "Ferry transfers", "Daily breakfast"],
+    "discount": 19
+  },
+  {
+    "id": 2,
+    "title": "Japan Cherry Blossom Tour",
+    "image": "https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?w=700&q=80",
+    "duration": "9 Days / 8 Nights",
+    "price": 1899,
+    "old_price": 2299,
+    "includes": ["Flights", "Bullet train pass", "Ryokan stay", "Guided tours"],
+    "discount": 17
+  },
+  {
+    "id": 3,
+    "title": "Bali Wellness Retreat",
+    "image": "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=700&q=80",
+    "duration": "6 Days / 5 Nights",
+    "price": 799,
+    "old_price": 999,
+    "includes": ["Flights", "Villa stay", "Daily yoga", "Spa credit"],
+    "discount": 20
+  },
+  {
+    "id": 4,
+    "title": "Swiss Alps Adventure",
+    "image": "https://images.unsplash.com/photo-1531973576160-7125cd663d86?w=700&q=80",
+    "duration": "8 Days / 7 Nights",
+    "price": 2199,
+    "old_price": 2599,
+    "includes": ["Flights", "Scenic rail pass", "Mountain lodge", "Guided hikes"],
+    "discount": 15
+  }
+]

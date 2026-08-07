@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Destinations — Wanderline{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}" style="color:#fff;">Home</a> / Destinations</div>
+    <h1>Explore Every Corner of the World</h1>
+    <p>{{ destinations|length }} destinations ready to be your next adventure.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <form method="get" style="margin-bottom: 10px;">
+      <div class="filter-bar">
+        {% for c in continents %}
+        <button type="submit" name="continent" value="{{ c }}" class="filter-chip {{ 'active' if c == active_continent }}">{{ c }}</button>
+        {% endfor %}
+      </div>
+      {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+    </form>
+
+    {% if query %}
+    <p style="margin-bottom: 24px; color: var(--ink-soft);">Showing results for "<strong>{{ query }}</strong>" — <a href="{{ url_for('destinations') }}" style="color: var(--teal); font-weight:700;">clear search</a></p>
+    {% endif %}
+
+    {% if destinations %}
+    <div class="card-grid">
+      {% for d in destinations %}
+      <div class="dest-card reveal reveal-delay-{{ loop.index0 % 4 + 1 }}">
+        <div class="dest-card-media">
+          <img src="{{ d.image }}" alt="{{ d.name }}, {{ d.country }}" loading="lazy">
+          <span class="dest-card-tag chip-coral chip">{{ d.tag }}</span>
+          <button class="dest-card-fav glass" aria-label="Save to favorites">🤍</button>
+        </div>
+        <div class="dest-card-body">
+          <div class="dest-card-top">
+            <div>
+              <h3>{{ d.name }}</h3>
+              <div class="location">🌍 {{ d.country }} · {{ d.continent }}</div>
+            </div>
+            <div class="rating">⭐ {{ d.rating }} <span class="reviews">({{ d.reviews }})</span></div>
+          </div>
+          <p class="desc">{{ d.description }}</p>
+          <div class="dest-card-footer">
+            <div class="price-tag"><span class="from">From</span><strong>${{ d.price }}</strong></div>
+            <a href="{{ url_for('trip_planner') }}?destination={{ d.name }}" class="btn btn-outline btn-sm">Explore</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="trip-empty">
+      <div class="icon">🗺️</div>
+      <h3>No destinations match your search</h3>
+      <p>Try a different keyword or clear your filters.</p>
+      <a href="{{ url_for('destinations') }}" class="btn btn-teal" style="margin-top:20px;">Reset Filters</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

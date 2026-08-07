@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "name": "Ananya Sharma",
+    "location": "Lucknow, India",
+    "avatar": "https://i.pravatar.cc/100?img=47",
+    "rating": 5,
+    "text": "Wanderline planned our entire Bali trip in minutes. The itinerary felt handcrafted, not automated. Best travel booking experience we've had."
+  },
+  {
+    "id": 2,
+    "name": "Daniel Osei",
+    "location": "Accra, Ghana",
+    "avatar": "https://i.pravatar.cc/100?img=12",
+    "rating": 5,
+    "text": "The trip planner nailed our budget for the Swiss Alps trip down to the dollar. Saved us hours of research and spreadsheet juggling."
+  },
+  {
+    "id": 3,
+    "name": "Mei Lin",
+    "location": "Singapore",
+    "avatar": "https://i.pravatar.cc/100?img=32",
+    "rating": 4,
+    "text": "Clean interface, honest pricing, and the Kyoto package exceeded expectations. Will absolutely book our next trip here again."
+  },
+  {
+    "id": 4,
+    "name": "Carlos Medina",
+    "location": "Bogot\u00e1, Colombia",
+    "avatar": "https://i.pravatar.cc/100?img=68",
+    "rating": 5,
+    "text": "From search to booking, everything felt effortless. The dark mode is gorgeous and the itinerary builder is genuinely useful."
+  }
+]

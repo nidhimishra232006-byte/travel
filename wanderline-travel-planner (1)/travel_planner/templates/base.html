@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Wanderline — Plan Your Perfect Trip{% endblock %}</title>
+<meta name="description" content="Wanderline is a modern travel planning platform — discover destinations, build itineraries and book your next adventure.">
+
+<!-- Favicon (inline SVG, no external asset needed) -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}">
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- =========================== NAVBAR =========================== -->
+<header class="navbar">
+  <div class="container">
+    <nav class="navbar-inner glass">
+      <a href="{{ url_for('home') }}" class="logo">
+        <span class="logo-mark">🧭</span> Wanderline
+      </a>
+
+      <div class="nav-links">
+        <a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' }}">Home</a>
+        <a href="{{ url_for('destinations') }}" class="{{ 'active' if request.endpoint == 'destinations' }}">Destinations</a>
+        <a href="{{ url_for('trip_planner') }}" class="{{ 'active' if request.endpoint == 'trip_planner' }}">Trip Planner</a>
+        <a href="{{ url_for('my_trips') }}" class="{{ 'active' if request.endpoint == 'my_trips' }}">My Trips</a>
+        <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' }}">About</a>
+        <a href="{{ url_for('contact') }}" class="{{ 'active' if request.endpoint == 'contact' }}">Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="nav-search glass" style="display:none;" id="navSearchWrap">
+          <span>🔍</span>
+          <input type="text" id="navSearchInput" placeholder="Search destinations…" autocomplete="off">
+          <div class="nav-search-results glass-strong" id="navSearchResults"></div>
+        </div>
+
+        <button class="icon-btn dark-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">
+          <span class="moon">🌙</span><span class="sun">☀️</span>
+        </button>
+
+        {% if current_user %}
+        <a href="{{ url_for('my_trips') }}" class="icon-btn" title="{{ current_user }}">👤</a>
+        {% else %}
+        <a href="{{ url_for('login') }}" class="btn btn-teal btn-sm" style="display:none;" id="loginBtnDesktop">Log In</a>
+        <a href="{{ url_for('login') }}" class="icon-btn" title="Log In">👤</a>
+        {% endif %}
+
+        <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span></button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu glass" id="mobileMenu">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('destinations') }}">Destinations</a>
+      <a href="{{ url_for('trip_planner') }}">Trip Planner</a>
+      <a href="{{ url_for('my_trips') }}">My Trips</a>
+      <a href="{{ url_for('booking') }}">Booking</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+      {% if current_user %}
+      <a href="{{ url_for('logout') }}">Log Out ({{ current_user }})</a>
+      {% else %}
+      <a href="{{ url_for('login') }}">Log In</a>
+      <a href="{{ url_for('signup') }}">Sign Up</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<!-- =========================== FLASH MESSAGES =========================== -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-wrap">
+    {% for category, message in messages %}
+    <div class="flash flash-{{ 'success' if category == 'success' else 'error' }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+<!-- =========================== PAGE CONTENT =========================== -->
+<main>
+{% block content %}{% endblock %}
+</main>
+
+<!-- =========================== FOOTER =========================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo"><span>🧭</span> Wanderline</div>
+        <p>Your journey, thoughtfully planned. We help travelers discover destinations, craft itineraries and book unforgettable trips — all in one place.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="Instagram">📸</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+          <a href="#" aria-label="YouTube">▶️</a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('destinations') }}">Destinations</a></li>
+          <li><a href="{{ url_for('trip_planner') }}">Trip Planner</a></li>
+          <li><a href="{{ url_for('booking') }}">Booking</a></li>
+          <li><a href="{{ url_for('my_trips') }}">My Trips</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul class="footer-links">
+          <li><a href="{{ url_for('about') }}">About Us</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay in the loop</h4>
+        <p style="margin-bottom:14px;">Get travel deals and inspiration straight to your inbox.</p>
+        <form class="footer-newsletter" id="newsletterForm">
+          <input type="email" placeholder="Your email address" required>
+          <button type="submit" class="btn btn-primary btn-sm">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ current_year }} Wanderline. All rights reserved.</span>
+      <span>Designed for wanderers, built with Flask 🐍</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-to-top btn-teal" id="backToTop" aria-label="Back to top">↑</button>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+
+<script>
+  // Show the desktop search bar only on wider screens; keep it simple & CSS-driven
+  document.addEventListener('DOMContentLoaded', () => {
+    const wrap = document.getElementById('navSearchWrap');
+    if (window.innerWidth > 980) wrap.style.display = 'flex';
+  });
+</script>
+</body>
+</html>

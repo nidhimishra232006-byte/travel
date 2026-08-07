@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% block title %}Wanderline — Plan Your Perfect Trip{% endblock %}
+
+{% block content %}
+
+<!-- =========================== HERO =========================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow">✨ Over 12,000 trips planned this year</span>
+        <h1>Discover the world, <em>one journey</em> at a time</h1>
+        <p class="lead">Search, plan and book unforgettable trips — with hand-crafted itineraries, transparent pricing, and destinations curated by travelers who've been there.</p>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a href="{{ url_for('trip_planner') }}" class="btn btn-primary">Plan My Trip →</a>
+          <a href="{{ url_for('destinations') }}" class="btn btn-ghost">Browse Destinations</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>180+</strong><span>Destinations</span></div>
+          <div><strong>25K+</strong><span>Happy Travelers</span></div>
+          <div><strong>4.9★</strong><span>Average Rating</span></div>
+        </div>
+      </div>
+
+      <!-- Signature flight-path illustration -->
+      <div class="hero-art">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <path id="route" class="flight-path" d="M60,320 C120,180 180,340 220,200 S320,60 350,90" />
+          <circle class="pin p1" cx="60" cy="320" r="7" fill="#ff8c66" />
+          <circle class="pin p2" cx="220" cy="200" r="7" fill="#a8f0d1" />
+          <circle class="pin p3" cx="350" cy="90" r="7" fill="#ff8c66" />
+          <g class="hero-plane" style="offset-path: path('M60,320 C120,180 180,340 220,200 S320,60 350,90');">
+            <text x="-10" y="4" font-size="26">✈️</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Floating glass search card -->
+    <div class="search-card glass-strong">
+      <form action="{{ url_for('destinations') }}" method="get">
+        <div class="search-field">
+          <label for="heroDest">Destination</label>
+          <div class="input-wrap">
+            <span>📍</span>
+            <input type="text" id="heroDest" name="q" placeholder="Where to?">
+          </div>
+        </div>
+        <div class="search-field">
+          <label for="heroCheckin">Check-in</label>
+          <div class="input-wrap">
+            <span>📅</span>
+            <input type="date" id="heroCheckin">
+          </div>
+        </div>
+        <div class="search-field">
+          <label for="heroCheckout">Check-out</label>
+          <div class="input-wrap">
+            <span>📅</span>
+            <input type="date" id="heroCheckout">
+          </div>
+        </div>
+        <div class="search-field">
+          <label for="heroGuests">Travelers</label>
+          <div class="input-wrap">
+            <span>🧑‍🤝‍🧑</span>
+            <select id="heroGuests">
+              <option>1 Traveler</option>
+              <option selected>2 Travelers</option>
+              <option>3 Travelers</option>
+              <option>4+ Travelers</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== POPULAR DESTINATIONS =========================== -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Handpicked for you</span>
+      <h2>Popular Destinations</h2>
+      <p>The most-loved places our travelers are booking right now, rated and reviewed by real trips.</p>
+    </div>
+
+    <div class="card-grid">
+      {% for d in destinations %}
+      <div class="dest-card reveal reveal-delay-{{ loop.index0 % 4 + 1 }}">
+        <div class="dest-card-media">
+          <img src="{{ d.image }}" alt="{{ d.name }}, {{ d.country }}" loading="lazy">
+          <span class="dest-card-tag chip-coral chip">{{ d.tag }}</span>
+          <button class="dest-card-fav glass" aria-label="Save to favorites">🤍</button>
+        </div>
+        <div class="dest-card-body">
+          <div class="dest-card-top">
+            <div>
+              <h3>{{ d.name }}</h3>
+              <div class="location">🌍 {{ d.country }}</div>
+            </div>
+            <div class="rating">⭐ {{ d.rating }} <span class="reviews">({{ d.reviews }})</span></div>
+          </div>
+          <p class="desc">{{ d.description }}</p>
+          <div class="dest-card-footer">
+            <div class="price-tag"><span class="from">From</span><strong>${{ d.price }}</strong></div>
+            <a href="{{ url_for('trip_planner') }}?destination={{ d.name }}" class="btn btn-outline btn-sm">Explore</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- =========================== TRAVEL PACKAGES =========================== -->
+<section class="section-alt" style="background: var(--bg-alt);">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">All-inclusive</span>
+      <h2>Travel Packages</h2>
+      <p>Flights, hotels and experiences bundled together — planned for you, priced fairly.</p>
+    </div>
+
+    <div class="pkg-grid">
+      {% for p in packages %}
+      <div class="pkg-card reveal reveal-delay-{{ loop.index0 % 4 + 1 }}">
+        <img src="{{ p.image }}" alt="{{ p.title }}" loading="lazy">
+        <div class="pkg-card-body">
+          <h3>{{ p.title }}</h3>
+          <div class="duration">🗓️ {{ p.duration }}</div>
+          <div class="pkg-includes">
+            {% for inc in p.includes %}<span>{{ inc }}</span>{% endfor %}
+          </div>
+          <div class="pkg-price">
+            <span class="old">${{ p.old_price }}</span>
+            <span class="new">${{ p.price }}</span>
+            <span class="save">Save {{ p.discount }}%</span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- =========================== OFFERS =========================== -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Limited time</span>
+      <h2>Seasonal Offers</h2>
+      <p>Grab these deals before they're gone.</p>
+    </div>
+
+    <div class="offer-strip">
+      <div class="offer-card o1 reveal reveal-delay-1">
+        <span class="badge">Ends in 4 days</span>
+        <h3>Early Bird Summer Sale</h3>
+        <p>Up to 25% off European getaways booked before June.</p>
+      </div>
+      <div class="offer-card o2 reveal reveal-delay-2">
+        <span class="badge">New</span>
+        <h3>Honeymoon Escapes</h3>
+        <p>Romantic island packages with complimentary spa credit.</p>
+      </div>
+      <div class="offer-card o3 reveal reveal-delay-3">
+        <span class="badge">Popular</span>
+        <h3>Family Adventure Bundles</h3>
+        <p>Kid-friendly itineraries with 2-for-1 activity passes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== TESTIMONIALS =========================== -->
+<section style="background: var(--bg-alt);">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Traveler stories</span>
+      <h2>What Our Travelers Say</h2>
+      <p>Real reviews from people who booked their trips with Wanderline.</p>
+    </div>
+
+    <div class="testi-grid">
+      {% for t in testimonials %}
+      <div class="testi-card reveal reveal-delay-{{ loop.index0 % 4 + 1 }}">
+        <div class="testi-stars">{{ '★' * t.rating }}{{ '☆' * (5 - t.rating) }}</div>
+        <p class="quote">"{{ t.text }}"</p>
+        <div class="testi-person">
+          <img src="{{ t.avatar }}" alt="{{ t.name }}">
+          <div>
+            <strong>{{ t.name }}</strong>
+            <span>{{ t.location }}</span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- =========================== CTA =========================== -->
+<section>
+  <div class="container">
+    <div class="glass-strong reveal" style="border-radius: var(--radius-lg); padding: 60px; text-align:center; background: var(--gradient-hero); color:#fff;">
+      <h2 style="font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 14px;">Ready to plan your next adventure?</h2>
+      <p style="color: rgba(255,255,255,0.85); max-width: 520px; margin: 0 auto 28px;">Tell us where you want to go, and we'll build a day-by-day itinerary in seconds.</p>
+      <a href="{{ url_for('trip_planner') }}" class="btn btn-primary">Start Planning →</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
